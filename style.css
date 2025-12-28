@@ -1,0 +1,133 @@
+
+/* <!-- 
+#352F44
+#5C5470
+#B9B4C7
+#FAF0E6
+--> */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #352F44 0%, #5C5470 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #FAF0E6;
+}
+
+.container {
+    text-align: center;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 3em;
+    margin-bottom: 10px;
+    color: #FAF0E6;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.game-info {
+    font-size: 1.5em;
+    margin: 20px 0;
+    min-height: 40px;
+    color: #B9B4C7;
+}
+
+.board {
+    display: grid;
+    grid-template-columns: repeat(3, 120px);
+    grid-template-rows: repeat(3, 120px);
+    gap: 10px;
+    margin: 30px auto;
+    padding: 20px;
+    background: rgba(185, 180, 199, 0.1);
+    border-radius: 15px;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+    backdrop-filter: blur(10px);
+}
+
+.cell {
+    background: #FAF0E6;
+    border: none;
+    border-radius: 10px;
+    font-size: 3em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+    color: #352F44;
+}
+
+.cell:hover:not(.taken) {
+    background: #B9B4C7;
+    transform: translateY(-5px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+}
+
+.cell.taken {
+    cursor: not-allowed;
+}
+
+.cell.winning {
+    background: linear-gradient(135deg, #667949, #31b121);
+    animation: pulse 0.5s ease-in-out;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.controls {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+button {
+    padding: 15px 35px;
+    font-size: 1.1em;
+    background: #B9B4C7;
+    color: #352F44;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: bold;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+
+button:hover {
+    background: #FAF0E6;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+}
+
+.scoreboard {
+    display: flex;
+    gap: 30px;
+    justify-content: center;
+    margin-top: 30px;
+    padding: 20px;
+    background: rgba(185, 180, 199, 0.1);
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+}
+
+.score {
+    font-size: 1.3em;
+}
+
+.score span {
+    font-weight: bold;
+    color: #FAF0E6;
+}
